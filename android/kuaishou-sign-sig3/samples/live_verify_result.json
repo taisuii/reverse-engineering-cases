@@ -1,0 +1,130 @@
+{
+ "capture": {
+  "okhttp_capture_id": 894204,
+  "formbody_capture_id": 894183,
+  "request_blob": "jb_1_3441",
+  "form_values_blob": "jb_4_3440"
+ },
+ "endpoint": "https://az3-api.ksapisrv.com/rest/n/feed/photo/info",
+ "path": "/rest/n/feed/photo/info",
+ "sig": "aadd850e33d48b08c72e88c93c309e0e",
+ "sig_plaintext_len": 1883,
+ "sig_plaintext_check": "MD5(sorted(query+form params, excl __NS* & sig) + '382700b563f4') == sig",
+ "sig3_input": "/rest/n/feed/photo/infoaadd850e33d48b08c72e88c93c309e0e",
+ "calc_hash_path_sig": "0xfd294218",
+ "orig_sig3": "01106543aaa8cb1fc7494a4b540f67b23f797b3854585640",
+ "orig_sig3_decoded": {
+  "magic": "AQ",
+  "version": 39,
+  "seed": 1485696494,
+  "counter": 143,
+  "hash": 4247339544,
+  "time": 1797859439,
+  "flags": 0,
+  "b21": 13,
+  "b22": 0,
+  "checksum": 64,
+  "sum_ok": true
+ },
+ "offline_sig3_1": {
+  "value": "49582d0b745b3a1d010102031c472ffaf93133701c101e08",
+  "decoded": {
+   "magic": "AQ",
+   "version": 39,
+   "seed": 305419896,
+   "counter": 1,
+   "hash": 4247339544,
+   "time": 1797859553,
+   "flags": 0,
+   "b21": 13,
+   "b22": 0,
+   "checksum": 8,
+   "sum_ok": true
+  },
+  "params": {
+   "seed": "0x12345678",
+   "counter": 1,
+   "time": 1797859553
+  }
+ },
+ "offline_sig3_2": {
+  "value": "f3e297b13e23f9b4bbbbb8b9a6fd9540438b89caa6aaa4b2",
+  "decoded": {
+   "magic": "AQ",
+   "version": 39,
+   "seed": 21861512,
+   "counter": 1,
+   "hash": 4247339544,
+   "time": 1797859553,
+   "flags": 0,
+   "b21": 13,
+   "b22": 0,
+   "checksum": 178,
+   "sum_ok": true
+  },
+  "params": {
+   "seed": "seed_from_process_start(now)",
+   "counter": 1,
+   "time": 1797859553
+  }
+ },
+ "tested_at": 1797859553,
+ "results": [
+  {
+   "case": "baseline_captured",
+   "http": 200,
+   "result": 1,
+   "error_msg": null,
+   "response": "{\"result\":1,\"commentPhotoInfo\":{\"dynamicTabInfoList\":[]},\"dynamicIconV2\":{\"result\":1,\"isLive\":false,\"type\":3},\"llsid\":2010429061602401537,\"host-name\":\"public-bjzey-c56-kce-node901.idchb1az3.hb1.kwaidc.com\",\"commentTopBar\":{\"subBizType\":\"GUESS_SEARCH\",\"bizType\":\"SEARCH\"}}",
+   "url_sig3": "01106543aaa8cb1fc7494a4b540f67b23f797b3854585640"
+  },
+  {
+   "case": "offline_sig3_seed_0x12345678_ctr1_time_now",
+   "http": 200,
+   "result": 1,
+   "error_msg": null,
+   "response": "{\"result\":1,\"commentPhotoInfo\":{\"dynamicTabInfoList\":[]},\"dynamicIconV2\":{\"result\":1,\"isLive\":false,\"type\":3},\"llsid\":2006629578429213922,\"host-name\":\"public-bjzey-c34-kce-node2767.idchb1az3.hb1.kwaidc.com\",\"commentTopBar\":{\"subBizType\":\"GUESS_SEARCH\",\"bizType\":\"SEARCH\"}}",
+   "url_sig3": "49582d0b745b3a1d010102031c472ffaf93133701c101e08"
+  },
+  {
+   "case": "offline_sig3_seed_from_process_start_ctr1_time_now",
+   "http": 200,
+   "result": 1,
+   "error_msg": null,
+   "response": "{\"result\":1,\"commentPhotoInfo\":{\"dynamicTabInfoList\":[]},\"dynamicIconV2\":{\"result\":1,\"isLive\":false,\"type\":3},\"llsid\":2010440481674147729,\"host-name\":\"public-bjzey-c34-kce-node761.idchb1az3.hb1.kwaidc.com\",\"commentTopBar\":{\"subBizType\":\"GUESS_SEARCH\",\"bizType\":\"SEARCH\"}}",
+   "url_sig3": "f3e297b13e23f9b4bbbbb8b9a6fd9540438b89caa6aaa4b2"
+  },
+  {
+   "case": "tampered_sig3_last_nibble",
+   "http": 200,
+   "result": 50,
+   "error_msg": "签名验证失败",
+   "response": "{\"result\":50,\"error_msg\":\"签名验证失败\",\"host-name\":\"public-bjzey-c26-kce-node330.idchb1az3.hb1.kwaidc.com\"}",
+   "url_sig3": "01106543aaa8cb1fc7494a4b540f67b23f797b3854585641"
+  },
+  {
+   "case": "tampered_sig3_hash_xor1",
+   "http": 200,
+   "result": 50,
+   "error_msg": "签名验证失败",
+   "response": "{\"result\":50,\"error_msg\":\"签名验证失败\",\"host-name\":\"public-bjzey-c26-kce-node521.idchb1az3.hb1.kwaidc.com\"}",
+   "url_sig3": "7e6f1a3cd5d7b460b83635342a7018cd400604472b27293f"
+  },
+  {
+   "case": "tampered_sig",
+   "http": 200,
+   "result": 50,
+   "error_msg": "签名验证失败",
+   "response": "{\"result\":50,\"error_msg\":\"签名验证失败\",\"host-name\":\"public-bjzey-c26-kce-node225.idchb1az3.hb1.kwaidc.com\"}",
+   "url_sig3": "01106543aaa8cb1fc7494a4b540f67b23f797b3854585640"
+  },
+  {
+   "case": "missing_sig3",
+   "http": 200,
+   "result": 50,
+   "error_msg": "签名验证失败",
+   "response": "{\"result\":50,\"error_msg\":\"签名验证失败\",\"host-name\":\"public-bjzey-c26-kce-node356.idchb1az3.hb1.kwaidc.com\"}",
+   "url_sig3": null
+  }
+ ]
+}
