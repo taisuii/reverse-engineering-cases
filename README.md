@@ -12,7 +12,7 @@
 
 | 平台 | 日期 | 案例 | 类型 | 文章 | 代码 |
 |---|---|---|---|---|---|
-| Web | 2026-12-21 | Southwest Shape `ee30zvqlwf-*` 纯算还原 | JSVMP / WebAssembly | [DecryptHub](https://decrypthub.cn/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8) | [`web/southwest-shape-ee30`](web/southwest-shape-ee30/) |
+| Web | 2026-12-21 | Southwest Shape `ee30zvqlwf-*` 纯算还原 | JSVMP / WebAssembly | [DecryptHub](https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8) | [`web/southwest-shape-ee30`](web/southwest-shape-ee30/) |
 
 ## 目录规范
 
@@ -36,6 +36,6 @@ ios/<case-slug>/
 ## 相关链接
 
 - WDH（WebDecryptHub，MIT）：https://github.com/decrypthub/WebDecryptHub
-- DecryptHub：https://decrypthub.cn
+- DecryptHub：https://decrypthub.com
 
 仅用于安全研究与学习。

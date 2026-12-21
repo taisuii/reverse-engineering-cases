@@ -2,8 +2,8 @@
 
 Southwest 登录接口 `POST /api/security/v4/security/token` 的 Shape 反爬签名，纯 Python 复现生成，不运行浏览器 JS。
 
-- DecryptHub 文章：https://decrypthub.cn/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8
-- DecryptHub 站点：https://decrypthub.cn
+- DecryptHub 文章：https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8
+- DecryptHub 站点：https://decrypthub.com
 - WDH（WebDecryptHub，MIT）：https://github.com/decrypthub/WebDecryptHub
 - 本目录：https://github.com/taisuii/reverse-engineering-cases/tree/main/web/southwest-shape-ee30
 
