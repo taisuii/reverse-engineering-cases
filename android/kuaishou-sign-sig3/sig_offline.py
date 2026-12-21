@@ -10,9 +10,9 @@ plaintext 构造（nbn.g.b）：
   - 每项拼成 "key=value"，然后直接首尾相接（无 & 分隔符）
 
 用法：
-  python kuaishou_sig.py --selftest
-  python kuaishou_sig.py --url 'https://az3-api.ksapisrv.com/rest/n/feed/photo/info?earphoneMode=1&...'
-  python kuaishou_sig.py --params '{"kpn":"KUAISHOU","ver":"14.11"}'
+  python sig_offline.py --selftest
+  python sig_offline.py --url 'https://az3-api.ksapisrv.com/rest/n/feed/photo/info?earphoneMode=1&...'
+  python sig_offline.py --params '{"kpn":"KUAISHOU","ver":"14.11"}'
 """
 import argparse
 import hashlib

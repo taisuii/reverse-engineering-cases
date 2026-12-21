@@ -34,10 +34,10 @@ counter 是进程内调用次数）；离线生成时可任取（默认 seed 按
 counter=1、time=当前时间）。
 
 用法：
-  python kuaishou_sig3.py --selftest
-  python kuaishou_sig3.py --input "/rest/n/feed/photo/info<sig>"
-  python kuaishou_sig3.py --path "/rest/n/feed/photo/info" --sig d61fcc2457f262ce857c95a15d452067
-  python kuaishou_sig3.py --input "..." --seed 0x588dedee --counter 74 --time 1797858391
+  python sig3_offline.py --selftest
+  python sig3_offline.py --input "/rest/n/feed/photo/info<sig>"
+  python sig3_offline.py --path "/rest/n/feed/photo/info" --sig d61fcc2457f262ce857c95a15d452067
+  python sig3_offline.py --input "..." --seed 0x588dedee --counter 74 --time 1797858391
 """
 import argparse
 import base64

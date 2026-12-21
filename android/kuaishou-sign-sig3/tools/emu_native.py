@@ -168,11 +168,11 @@ def setup_config(emu):
 
 if __name__ == "__main__":
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    import kuaishou_sig3
+    import sig3_offline
     e = Emu()
     print("stubs:", {k: hex(v) for k, v in list(e.stubs.items())[:10]})
     cfg = setup_config(e)
-    _, _, b5, b6 = kuaishou_sig3._tables()
+    _, _, b5, b6 = sig3_offline._tables()
     a5 = e.alloc(b5)
     a6 = e.alloc(b6)
     for s in [b"a", b"abc", b"/rest/n/feed/photo/infod61fcc2457f262ce857c95a15d452067"]:

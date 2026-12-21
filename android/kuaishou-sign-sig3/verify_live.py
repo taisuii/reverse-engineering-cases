@@ -21,8 +21,8 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import kuaishou_sig
-import kuaishou_sig3
+import sig_offline
+import sig3_offline
 
 
 def load_request():
@@ -37,15 +37,15 @@ def load_request():
 def check_offline():
     d, u, q, qd, form = load_request()
     params = [(k, v) for k, v in q if k != "sig"] + form
-    pt = kuaishou_sig.build_plaintext(params)
-    sig = kuaishou_sig.calc_sig(pt)
+    pt = sig_offline.build_plaintext(params)
+    sig = sig_offline.calc_sig(pt)
     ok_sig = sig == qd["sig"]
     print("plaintext len:", len(pt))
     print("sig: %s (captured %s) %s" % (sig, qd["sig"], "OK" if ok_sig else "MISMATCH"))
 
     inp = u.path + qd["sig"]
-    h = kuaishou_sig3.calc_hash(inp.encode())
-    dec = kuaishou_sig3.decode_sig3(qd["__NS_sig3"])
+    h = sig3_offline.calc_hash(inp.encode())
+    dec = sig3_offline.decode_sig3(qd["__NS_sig3"])
     ok_sig3 = h == dec["hash"]
     print("calc_hash(path+sig): %08x (captured sig3 hash %08x) %s" % (h, dec["hash"], "OK" if ok_sig3 else "MISMATCH"))
     print("captured sig3 decoded:", json.dumps({k: ("%08x" % v if k in ("seed", "hash") else v) for k, v in dec.items()}))
@@ -100,10 +100,10 @@ def check_live():
     sig, orig_sig3 = qd["sig"], qd["__NS_sig3"]
     inp = u.path + sig
     now = int(time.time())
-    off1 = kuaishou_sig3.build_sig3(inp.encode(), seed=0x12345678, counter=1, time_sec=now)
-    off2 = kuaishou_sig3.build_sig3(inp.encode(), counter=1, time_sec=now)
+    off1 = sig3_offline.build_sig3(inp.encode(), seed=0x12345678, counter=1, time_sec=now)
+    off2 = sig3_offline.build_sig3(inp.encode(), counter=1, time_sec=now)
     bad_nibble = orig_sig3[:-1] + ("0" if orig_sig3[-1] != "0" else "1")
-    dec = kuaishou_sig3.decode_sig3(orig_sig3)
+    dec = sig3_offline.decode_sig3(orig_sig3)
     bad_hash = encode_blob(dec["seed"], dec["counter"], dec["hash"] ^ 1, dec["time"])
     bad_sig = sig[:-1] + ("0" if sig[-1] != "0" else "1")
     nosig3 = urllib.parse.urlunsplit((u.scheme, u.netloc, u.path,

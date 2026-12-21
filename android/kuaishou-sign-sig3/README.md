@@ -11,8 +11,8 @@
 要求 Python 3.10+。
 
 ```bash
-python kuaishou_sig.py --selftest     # 3/3 留存样本（分析时 12 条真机样本）
-python kuaishou_sig3.py --selftest    # 20/20 真机样本
+python sig_offline.py --selftest     # 3/3 留存样本（分析时 12 条真机样本）
+python sig3_offline.py --selftest    # 20/20 真机样本
 python verify_live.py                 # 离线核对抓包请求的 sig 与 sig3 hash
 python verify_live.py --live          # 从本机重放请求并跑对照（会真实请求接口）
 ```
@@ -34,13 +34,13 @@ calc_hash(path+sig): fd294218 (captured sig3 hash fd294218) OK
 离线生成 `__NS_sig3`：
 
 ```bash
-python kuaishou_sig3.py --path '/rest/n/feed/photo/info' --sig <32位sig>
+python sig3_offline.py --path '/rest/n/feed/photo/info' --sig <32位sig>
 # 输出 48 位 hex，直接替换 URL query 里的 __NS_sig3
 ```
 
 ```python
-import kuaishou_sig3
-sig3 = kuaishou_sig3.build_sig3(("/rest/n/feed/photo/info" + sig).encode(),
+import sig3_offline
+sig3 = sig3_offline.build_sig3(("/rest/n/feed/photo/info" + sig).encode(),
                                 seed=0x12345678, counter=1, time_sec=int(time.time()))
 ```
 
@@ -48,7 +48,7 @@ sig3 = kuaishou_sig3.build_sig3(("/rest/n/feed/photo/info" + sig).encode(),
 
 - `sig = MD5(plaintext + "382700b563f4")`。`plaintext`：取 URL query 参数（form 请求合并 form body），过滤 `__NS` 前缀，按 Java `String.compareTo` 排序，每项拼 `key=value` 后直接首尾相接（无 `&`）。盐 `382700b563f4` 在 `libcore.so` 里由 8 轮分组解密得到。
 - `__NS_sig3 = hex(24B blob)`，输入是 `KSecurity.atlasSign(path + sig)` → `JNICLibrary.doCommandNative(0x28b2, args)`。blob = `"AQ"` + u16 version(0x27) + u32 seed + u32 counter + u32 hash + u32 unix_sec + flags(0x00) + 0x0d + 0x00 + checksum；`checksum = (-sum(blob[:23])) & 0xff`，再对 `blob[i] ^= checksum ^ i`（i<23）。
-- `hash = CRC32(hash2(hash1(input)))`：hash1 = 前缀块 b5/b6 的 SHA-256 变体；hash2 = PKCS#7 补齐到 48B 后每 16B 块做 9 轮置换+4 张 T 表异或，再置换 + 16 个 S 盒；表数据（T 0x24000 + S 0xa000 + b5 + b6 = 188544B）内嵌在 `kuaishou_sig3.py`。
+- `hash = CRC32(hash2(hash1(input)))`：hash1 = 前缀块 b5/b6 的 SHA-256 变体；hash2 = PKCS#7 补齐到 48B 后每 16B 块做 9 轮置换+4 张 T 表异或，再置换 + 16 个 S 盒；表数据（T 0x24000 + S 0xa000 + b5 + b6 = 188544B）内嵌在 `sig3_offline.py`。
 - `seed` = 进程加载 `libkwsgmain.so` 时 `srand(time(NULL)); rand()+1`；`counter` = 进程内 0x28b2 调用计数；`time` = `gettimeofday` 秒。三者是客户端状态量，服务端无法验证，离线可任取。
 
 ## 验证结果
@@ -67,11 +67,11 @@ sig3 = kuaishou_sig3.build_sig3(("/rest/n/feed/photo/info" + sig).encode(),
 ## 目录
 
 ```text
-kuaishou_sig.py            # sig 离线计算 + selftest
-kuaishou_sig3.py           # __NS_sig3 离线计算（内嵌表数据）+ selftest
+sig_offline.py            # sig 离线计算 + selftest
+sig3_offline.py           # __NS_sig3 离线计算（内嵌表数据）+ selftest
 verify_live.py             # 抓包请求的离线核对与线上重放对照
 tools/
-  emu_kwsg.py              # Unicorn ARM64 仿真器（校验 hash1/hash2，需自备 libkwsgmain.so）
+  emu_native.py              # Unicorn ARM64 仿真器（校验 hash1/hash2，需自备 libkwsgmain.so）
 samples/
   sig_samples.json         # 3 条 sig 样本（plaintext + sig）
   sig3_samples.json        # 20 条 sig3 样本
@@ -79,7 +79,7 @@ samples/
   live_verify_result.json  # 7 组重放对照结果
 ```
 
-`tools/emu_kwsg.py` 需要从设备/APK 提取的 `libkwsgmain.so`（放在本目录或设环境变量 `KWSG_SO`），仓库不分发 App 的 so 文件。
+`tools/emu_native.py` 需要从设备/APK 提取的 `libkwsgmain.so`（放在本目录或设环境变量 `KWSG_SO`），仓库不分发 App 的 so 文件。
 
 ## 限制
 
