@@ -1,10 +1,10 @@
-# Southwest Shape `ee30zvqlwf-*` 纯算还原（bundle2）
+# 某航司网站 Shape `ee30zvqlwf-*` 纯算还原（bundle2）
 
-Southwest 登录接口 `POST /api/security/v4/security/token` 的 Shape 反爬签名，纯 Python 复现生成，不运行浏览器 JS。输入是当次会话下载的 `swa-common.js`（抽成程序镜像和表）与页面派发的挑战事件 `detail`；Cookie 用于发请求时保持同一会话。
+某航司网站登录接口 `POST /api/security/v4/security/token` 的 Shape 反爬签名，纯 Python 复现生成，不运行浏览器 JS。输入是当次会话下载的 `swa-common.js`（抽成程序镜像和表）与页面派发的挑战事件 `detail`；Cookie 用于发请求时保持同一会话。
 
 - DecryptHub 文章：[https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8](https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8)
 - WDH（WebDecryptHub，MIT）：[https://github.com/decrypthub/WebDecryptHub](https://github.com/decrypthub/WebDecryptHub)
-- 本目录：[https://github.com/taisuii/reverse-engineering-cases/tree/main/web/southwest-shape-ee30](https://github.com/taisuii/reverse-engineering-cases/tree/main/web/southwest-shape-ee30)
+- 本目录：[https://github.com/taisuii/reverse-engineering-cases/tree/main/web/airline-shape-ee30](https://github.com/taisuii/reverse-engineering-cases/tree/main/web/airline-shape-ee30)
 
 ## 运行
 

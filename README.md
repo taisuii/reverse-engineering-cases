@@ -12,7 +12,7 @@
 
 | 平台 | 日期 | 案例 | 类型 | 文章 | 代码 |
 |---|---|---|---|---|---|
-| Web | 2026-12-21 | Southwest Shape `ee30zvqlwf-*` 纯算还原 | JSVMP / WebAssembly | [DecryptHub](https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8) | [`web/southwest-shape-ee30`](web/southwest-shape-ee30/) |
+| Web | 2026-12-21 | 某航司网站 Shape `ee30zvqlwf-*` 纯算还原 | JSVMP / WebAssembly | [DecryptHub](https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8) | [`web/airline-shape-ee30`](web/airline-shape-ee30/) |
 | iOS | 2026-12-21 | 京东 App `jdgs` 签名还原（JDGS） | JDGuard VM / 请求签名 | [DecryptHub](https://decrypthub.com/p/app-jdgs-545150) | [`ios/jd-jdgs`](ios/jd-jdgs/) |
 
 ## 目录规范
@@ -40,3 +40,5 @@ ios/<case-slug>/
 - DecryptHub：[https://decrypthub.com](https://decrypthub.com)
 
 仅用于安全研究与学习。
+
+本文/本仓库仅展示研究逆向分析学习过程，如有侵权请邮件联系decrypthubsupport@gmail.com删除
