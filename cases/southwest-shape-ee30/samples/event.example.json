@@ -1,0 +1,14 @@
+{
+  "type": "NloRzUVRl",
+  "detail": [
+    "<88-char f token>",
+    "<65-char challenge>",
+    [],
+    [111111111, 222222222, 333333333, 444444444, 555555555, 666666666, 777777777, 888888888],
+    "<nonce>",
+    "<nonce>",
+    [],
+    {"__u": 1},
+    "https://www.southwest.com/assets/app/scripts/swa-common.js"
+  ]
+}
