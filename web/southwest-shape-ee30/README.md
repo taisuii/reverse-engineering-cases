@@ -5,7 +5,7 @@ Southwest 登录接口 `POST /api/security/v4/security/token` 的 Shape 反爬�
 - DecryptHub 文章：https://decrypthub.cn/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8
 - DecryptHub 站点：https://decrypthub.cn
 - WDH（WebDecryptHub，MIT）：https://github.com/decrypthub/WebDecryptHub
-- 本目录：https://github.com/taisuii/reverse-engineering-cases/tree/main/cases/southwest-shape-ee30
+- 本目录：https://github.com/taisuii/reverse-engineering-cases/tree/main/web/southwest-shape-ee30
 
 ## 运行
 
