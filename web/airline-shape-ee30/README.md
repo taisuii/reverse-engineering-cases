@@ -89,12 +89,6 @@ tools/
   pseudo_block2.txt            # 伪操作 Python 实现块
 samples/
   event.example.json           # 事件结构示例（占位值）
-diagrams/
-  fig1-overview.png            # 分析流程总览
-  fig2-event-flow.png          # 签名事件到六个头
-  fig3-vm-structure.png        # 两模块 VMP 与主循环
-  fig4-trace-align.png         # Node oracle 轨迹对齐
-  fig5-validation.png          # 线上验证矩阵
 ```
 
 运行时（`generate_headers.py` + `vm_bundle2/`）可直接运行。Node oracle 也可直接运行，需要自备该次构建的 `swa-common.js` 与事件 JSON：
