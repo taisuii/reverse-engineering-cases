@@ -1,11 +1,11 @@
-"""Pure-Python interpreter for the swa-common VMP (research use).
+"""Pure-Python interpreter for the swa-common VMP (bundle2 build, research use).
 
 Loads the decoded program image + handler table extracted statically from
-swa-common.js (vm_388.js). Implements:
-  - VM memory + state dispatch (mem[178693 + state*470 + op*2])
-  - operand stack / call stack / slot cells (Lu/LE)
-  - closure creation m()/e()/y() with Lh metadata
-  - control pseudo-ops 203..234
+swa-common.js. Implements:
+  - VM memory + state dispatch (mem[178759 + state*474 + op*2])
+  - operand stack / call stack / slot cells (Lu/Ctx)
+  - closure creation e() with Lh metadata
+  - control pseudo-ops 202..236
   - real JS handler semantics (ported from LF)
 """
 import json, base64, sys, math, re, struct

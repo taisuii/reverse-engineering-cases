@@ -36,7 +36,7 @@ ios/<case-slug>/
 
 ## 相关链接
 
-- WDH（WebDecryptHub，MIT）：https://github.com/decrypthub/WebDecryptHub
-- DecryptHub：https://decrypthub.com
+- WDH（WebDecryptHub，MIT）：[https://github.com/decrypthub/WebDecryptHub](https://github.com/decrypthub/WebDecryptHub)
+- DecryptHub：[https://decrypthub.com](https://decrypthub.com)
 
 仅用于安全研究与学习。

@@ -1,11 +1,10 @@
 # Southwest Shape `ee30zvqlwf-*` 纯算还原（bundle2）
 
-Southwest 登录接口 `POST /api/security/v4/security/token` 的 Shape 反爬签名，纯 Python 复现生成，不运行浏览器 JS。
+Southwest 登录接口 `POST /api/security/v4/security/token` 的 Shape 反爬签名，纯 Python 复现生成，不运行浏览器 JS。输入是当次会话下载的 `swa-common.js`（抽成程序镜像和表）与页面派发的挑战事件 `detail`；Cookie 用于发请求时保持同一会话。
 
-- DecryptHub 文章：https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8
-- DecryptHub 站点：https://decrypthub.com
-- WDH（WebDecryptHub，MIT）：https://github.com/decrypthub/WebDecryptHub
-- 本目录：https://github.com/taisuii/reverse-engineering-cases/tree/main/web/southwest-shape-ee30
+- DecryptHub 文章：[https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8](https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8)
+- WDH（WebDecryptHub，MIT）：[https://github.com/decrypthub/WebDecryptHub](https://github.com/decrypthub/WebDecryptHub)
+- 本目录：[https://github.com/taisuii/reverse-engineering-cases/tree/main/web/southwest-shape-ee30](https://github.com/taisuii/reverse-engineering-cases/tree/main/web/southwest-shape-ee30)
 
 ## 运行
 
@@ -16,6 +15,8 @@ python generate_headers.py samples/event.example.json --json
 ```
 
 `event.example.json` 是结构示例，实际运行需替换为当次页面捕获的签名事件（`type` + `detail`）。`generate_headers.py` 也支持直接传 Playwright/抓包保存的事件数组，会自动挑 `detail` 末项包含 `swa-common` 的事件。
+
+仓库内的 `vm_bundle2/program.bin` 等数据从 fresh4 会话下载的 bundle2 抽取；`c/d/z` 来自该次下载内嵌的会话数据，不随 `detail` 变（`c` 含页面加载时间戳）。换会话/换构建时，需要从该次下载的 `swa-common.js` 重新抽取程序镜像和表，旧镜像只会输出旧的 `c/d`。
 
 输入（bundle2，事件类型 `NloRzUVRl`）：
 
@@ -58,10 +59,10 @@ ee30zvqlwf-{f,b,c,d,z,a}
 4. 静态抽取字符串表、闭包元数据、handler 数组、两个 WASM 模块、183499B 程序镜像；
 5. `wasm2c` 转 `mod01` 为 C，提取 opcode 长度/立即数/伪操作语义；
 6. Node 沙箱跑真实 bundle 做 oracle，给 handler 打 `id|imms|stacklen|top3` trace，与 Python 逐条对比修复宿主语义差异；
-7. Python 重写字节码解释器（栈、槽环境、闭包、宿主对象），按事件 detail 生成六个头；
-8. fresh 会话 + 同代理出口线上验证：Python 头 400 `invalid_grant`，改坏 `f` → 403 `403050700`。
+7. Python 重写字节码解释器（栈、槽环境、闭包、宿主对象），用抽取的 bundle 数据 + 事件 detail 生成六个头；
+8. fresh4 会话（同一次页面加载的事件与 Cookie）+ 同代理出口线上验证：Python 头 400 `invalid_grant`，改坏 `f` → 403 `403050700`。
 
-`b` 校验：`s=f+a`，16 位大端字步长 2，`h=(h*31+w) & 0xFFFFFFFF`，有符号 int32 转 base36（奇数长度末字符按高字节）。
+`b` 校验：`s=f+a`，每 2 个字符组成 `w=(ord(s[i])<<16)|ord(s[i+1])`（奇数长度末字符放高 8 位），`h=(h*31+w) & 0xFFFFFFFF`，有符号 int32 转 base36。
 
 ## 目录
 
@@ -87,11 +88,11 @@ samples/
   event.example.json           # 事件结构示例（占位值）
 ```
 
-`tools/` 保留了分析时实际使用的脚本，里面有原始工作路径与分析文件名，复现新构建时先改路径再运行；运行时（`generate_headers.py` + `vm_bundle2/`）可直接运行。
+`tools/` 是分析时实际脚本的留存，路径和依赖（如 `fingerprint_lf.py`、bundle1 的 LF JSON、`mod01.c`）按当时临时工作目录写死且未随仓库分发，不能直接运行；运行时（`generate_headers.py` + `vm_bundle2/`）可直接运行。
 
 ## 限制
 
-- 输入依赖页面捕获的挑战事件 `detail` 与会话 Cookie；旧 Cookie/旧头重放一般 403；
-- `a` 是环境指纹负载，长度随环境输入变化（真实 Chrome ~5992、Node 2520、Python 桩 1751），`b` 随 `f+a` 变化；
+- 输入依赖该次会话下载的 bundle 数据、页面捕获的挑战事件 `detail` 与会话 Cookie；旧 Cookie/旧头重放一般 403；
+- `a` 是环境指纹 + 事件数据负载，长度随环境和事件内容变化（Chrome 抓包 5992–7471、Node 2520、Python 桩 527–1751），`b` 随 `f+a` 变化；`c/d/z` 来自该次下载 bundle 内嵌的会话数据，不随 `detail` 变；`a` 由固定 mock 环境生成（固定时钟、随机种子与 mock 指纹），线上 400 说明服务端接受该指纹；
 - 线上验证用假账号密码，400 `invalid_grant` 表示 Shape 通过，不代表登录成功；
 - 不包含任何代理凭据、Cookie、私钥或真实会话样本。
