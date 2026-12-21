@@ -78,6 +78,9 @@ vm_bundle2/
   hmap1.json / hmap2.json      # handler 映射
   qobj_src.txt                 # IIFE 源码（toString 用）
 tools/
+  node_oracle/
+    dual_base.mjs              # node:vm 沙箱（DOM/Headers/Request/fetch 桩、固定时钟与随机源）
+    run_b2_oracle.mjs          # 跑真实 bundle2：DI trace + 事件监听 + fetch 头采集
   bundle2_extract.py           # 抽取表/handler/程序/wasm（分析脚本，路径按需修改）
   bundle2_extract_wasm.py      # 单独抽 wasm/程序镜像
   gen_opcodes2.py              # mod01.c -> opcodes2.json
@@ -88,7 +91,15 @@ samples/
   event.example.json           # 事件结构示例（占位值）
 ```
 
-`tools/` 是分析时实际脚本的留存，路径和依赖（如 `fingerprint_lf.py`、bundle1 的 LF JSON、`mod01.c`）按当时临时工作目录写死且未随仓库分发，不能直接运行；运行时（`generate_headers.py` + `vm_bundle2/`）可直接运行。
+运行时（`generate_headers.py` + `vm_bundle2/`）可直接运行。Node oracle 也可直接运行，需要自备该次构建的 `swa-common.js` 与事件 JSON：
+
+```bash
+node tools/node_oracle/run_b2_oracle.mjs <swa-common.js> <events.json> <outdir>
+```
+
+输出 `node_b2_boot_trace.json` / `node_b2_trace_listener.json` / `node_b2_trace_fetch.json` / `node_b2_fetch_calls.json`，其中 `node_b2_fetch_calls.json` 里的 `ee30zvqlwf-*` 头可与 Python 输出逐字节对照。
+
+`tools/` 其余抽取/匹配脚本是分析时实际脚本的留存，路径和依赖（如 `fingerprint_lf.py`、bundle1 的 LF JSON、`mod01.c`）按当时临时工作目录写死且未随仓库分发，不能直接运行。
 
 ## 限制
 
@@ -96,3 +107,5 @@ samples/
 - `a` 是环境指纹 + 事件数据负载，长度随环境和事件内容变化（Chrome 抓包 5992–7471、Node 2520、Python 桩 527–1751），`b` 随 `f+a` 变化；`c/d/z` 来自该次下载 bundle 内嵌的会话数据，不随 `detail` 变；`a` 由固定 mock 环境生成（固定时钟、随机种子与 mock 指纹），线上 400 说明服务端接受该指纹；
 - 线上验证用假账号密码，400 `invalid_grant` 表示 Shape 通过，不代表登录成功；
 - 不包含任何代理凭据、Cookie、私钥或真实会话样本。
+
+本文/本仓库仅展示研究逆向分析学习过程，如有侵权请邮件联系decrypthubsupport@gmail.com删除
