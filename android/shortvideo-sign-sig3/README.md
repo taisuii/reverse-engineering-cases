@@ -4,7 +4,7 @@
 
 - DecryptHub 文章：[https://decrypthub.com/p/ai-app-sig-ns-sig3-2ede00](https://decrypthub.com/p/ai-app-sig-ns-sig3-2ede00)
 - DecryptHub 站点：[https://decrypthub.com](https://decrypthub.com)
-- 本目录：[https://github.com/taisuii/reverse-engineering-cases/tree/main/android/kuaishou-sign-sig3](https://github.com/taisuii/reverse-engineering-cases/tree/main/android/kuaishou-sign-sig3)
+- 本目录：[https://github.com/taisuii/reverse-engineering-cases/tree/main/android/shortvideo-sign-sig3](https://github.com/taisuii/reverse-engineering-cases/tree/main/android/shortvideo-sign-sig3)
 
 ## 运行
 
@@ -70,6 +70,7 @@ sig3 = sig3_offline.build_sig3(("/rest/n/feed/photo/info" + sig).encode(),
 sig_offline.py            # sig 离线计算 + selftest
 sig3_offline.py           # __NS_sig3 离线计算（内嵌表数据）+ selftest
 verify_live.py             # 抓包请求的离线核对与线上重放对照
+diagrams/                  # 文章用结构图/流程图（fig1–fig6 PNG）
 tools/
   emu_native.py              # Unicorn ARM64 仿真器（校验 hash1/hash2，需自备 libkwsgmain.so）
 samples/
