@@ -1,0 +1,23 @@
+{
+ "offline_match": true,
+ "plaintext_len": 1883,
+ "sig": "aadd850e33d48b08c72e88c93c309e0e",
+ "sig3": "2b3a4f691639587f636360617e254d984f0b53127e727c6a",
+ "xfalcon": "HUDR_sFnX+n5uAUNVsMPNK3DOP5wnti1Lc8Axjy5z88T61HnYFbU7AVCHwP+lb8Hy/qsHxDf0BxAEKYwban0c3c2UudMbtfUw83YXD2e1MDHB/6rY82DbSMQRAAIIqvNINxtidvFyH1q4qvqzDxtgvQysP2T53V5vvw==$TE_bfa03d5f5f83acaeced1f483acaeced1f4f5f3f6f4c32b6c584ee67bd244ea5adcad7df5aea2ca2e8fa2ca0ff4",
+ "cases": [
+  {
+   "case": "captured_baseline",
+   "http": 200,
+   "result": 1,
+   "error_msg": null,
+   "response": "{\"result\":1,\"commentPhotoInfo\":{\"dynamicTabInfoList\":[]},\"dynamicIconV2\":{\"result\":1,\"isLive\":false,\"type\":3},\"llsid\":2006630615689052274,\"host-name\":\"public-bjzey-c34-kce-node367.idchb1az3.hb1.kwaidc.com\",\"commentTopBar\":{\"subBizType\":\"GUESS_SEARCH\",\"bizType\":\"SEARCH\"}}"
+  },
+  {
+   "case": "all_offline_signatures",
+   "http": 200,
+   "result": 1,
+   "error_msg": null,
+   "response": "{\"result\":1,\"commentPhotoInfo\":{\"dynamicTabInfoList\":[]},\"dynamicIconV2\":{\"result\":1,\"isLive\":false,\"type\":3},\"llsid\":2006630434498759010,\"host-name\":\"public-bjzey-c26-kce-node514.idchb1az3.hb1.kwaidc.com\",\"commentTopBar\":{\"subBizType\":\"GUESS_SEARCH\",\"bizType\":\"SEARCH\"}}"
+  }
+ ]
+}
