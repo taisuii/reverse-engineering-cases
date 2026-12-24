@@ -15,6 +15,7 @@
 | Web | 2026-12-21 | 某航司网站 Shape `ee30zvqlwf-*` 纯算还原 | JSVMP / WebAssembly | [DecryptHub](https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8) | [`web/airline-shape-ee30`](web/airline-shape-ee30/) |
 | iOS | 2026-12-21 | 京东 App `jdgs` 签名还原（JDGS） | JDGuard VM / 请求签名 | [DecryptHub](https://decrypthub.com/p/app-jdgs-545150) | [`ios/jd-jdgs`](ios/jd-jdgs/) |
 | Android | 2026-12-21 | 快手 App `sig` 与 `__NS_sig3` 签名还原（KWSG native） | 请求签名 / native 算法还原 | [DecryptHub](https://decrypthub.com/p/ai-app-sig-ns-sig3-2ede00) | [`android/shortvideo-sign-sig3`](android/shortvideo-sign-sig3/) |
+| Android | 2026-12-24 | 美团 App `mtgsig` v3.0 与 DFP `fingerPrintData` 还原 | 请求签名 / DFP 指纹 / native 算法还原 | [DecryptHub](https://decrypthub.com/p/ai-app-mtgsig-dfp-3e842e) | [`android/meituan-mtgsig-dfp`](android/meituan-mtgsig-dfp/) |
 
 ## 目录规范
 
