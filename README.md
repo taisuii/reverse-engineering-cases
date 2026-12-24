@@ -4,9 +4,9 @@
 
 ## 平台目录
 
-- [`web/`](web/)：网页、JS/JSVMP、WebAssembly、浏览器与接口逆向
-- [`android/`](android/)：Android 应用/so/系统逆向
-- [`ios/`](ios/)：iOS 应用/动态库/系统逆向
+- [`web/`](web/)：网页、JS/JSVMP、WebAssembly、浏览器与接口逆向（WDH，WebDecryptHub：[https://github.com/decrypthub/WebDecryptHub](https://github.com/decrypthub/WebDecryptHub)）
+- [`android/`](android/)：Android 应用/so/系统逆向（ADH，AndroidDecryptHub：[https://github.com/decrypthub/AndroidDecryptHub](https://github.com/decrypthub/AndroidDecryptHub)）
+- [`ios/`](ios/)：iOS 应用/动态库/系统逆向（IDH，IOSDecryptHub：[https://github.com/decrypthub/IOSDecryptHub](https://github.com/decrypthub/IOSDecryptHub)）
 
 ## 案例目录
 
@@ -38,7 +38,6 @@ ios/<case-slug>/
 
 ## 相关链接
 
-- WDH（WebDecryptHub，MIT）：[https://github.com/decrypthub/WebDecryptHub](https://github.com/decrypthub/WebDecryptHub)
 - DecryptHub：[https://decrypthub.com](https://decrypthub.com)
 
 仅用于安全研究与学习。
