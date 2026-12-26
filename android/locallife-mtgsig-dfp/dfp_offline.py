@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline generator for Meituan DFP (/api/ristretto) fingerPrintData.
+"""Offline generator for LocalLife DFP (/api/ristretto) fingerPrintData.
 
 Chain:
   session key K (16B) --XOR MASK--> base (16B, big-endian integer)

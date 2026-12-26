@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Unicorn ARM64 emulator for libkwsgmain.so hash/cipher functions."""
+"""Unicorn ARM64 emulator for libsecmain.so hash/cipher functions."""
 import os, struct, sys
 from unicorn import *
 from unicorn.arm64_const import *
 from elftools.elf.elffile import ELFFile
 
-SO = os.environ.get("KWSG_SO") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "libkwsgmain.so")
+SO = os.environ.get("SEC_SO") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "libsecmain.so")
 BASE = 0x10000000
 STACK = 0x30000000
 STACK_SIZE = 0x200000

@@ -1,8 +1,8 @@
 {
-  "note": "Sanitized oracle samples: URL/body and b5 are from on-device JDGS outputs; device environment fields are not included.",
+  "note": "Sanitized oracle samples: URL/body and b5 are from on-device App outputs; device environment fields are not included.",
   "samples": [
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_jd_08",
+      "url": "https://api.example.com/api?functionId=probe_jd_08",
       "content_type": "application/json",
       "method": "POST",
       "body_hex": "e6",
@@ -12,7 +12,7 @@
       "b7": "1797850795175"
     },
     {
-      "url": "https://api.m.jd.com/client.action?functionId=probe_jd_09&b=2&a=1",
+      "url": "https://api.example.com/client.action?functionId=probe_jd_09&b=2&a=1",
       "content_type": "application/json",
       "method": "POST",
       "body_hex": "7b2278223a317d",
@@ -22,7 +22,7 @@
       "b7": "1797850795687"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_jd_10&z=hello+world&a=%2f",
+      "url": "https://api.example.com/api?functionId=probe_jd_10&z=hello+world&a=%2f",
       "content_type": "application/x-www-form-urlencoded",
       "method": "POST",
       "body_hex": "613d3126623d32",
@@ -32,7 +32,7 @@
       "b7": "1797850796182"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_jd_11",
+      "url": "https://api.example.com/api?functionId=probe_jd_11",
       "content_type": "application/json",
       "method": "GET",
       "body_hex": "",
@@ -42,7 +42,7 @@
       "b7": "1797850796664"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_jd_12&x=a%26b",
+      "url": "https://api.example.com/api?functionId=probe_jd_12&x=a%26b",
       "content_type": "application/json",
       "method": "post",
       "body_hex": "7b7d",
@@ -52,7 +52,7 @@
       "b7": "1797850797181"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_jd_13",
+      "url": "https://api.example.com/api?functionId=probe_jd_13",
       "content_type": "",
       "method": "POST",
       "body_hex": "30",
@@ -62,7 +62,7 @@
       "b7": "1797850797665"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_jd_14&q=1&q=2",
+      "url": "https://api.example.com/api?functionId=probe_jd_14&q=1&q=2",
       "content_type": "text/plain",
       "method": "PUT",
       "body_hex": "313233",
@@ -72,7 +72,7 @@
       "b7": "1797850798183"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_jd_15",
+      "url": "https://api.example.com/api?functionId=probe_jd_15",
       "content_type": "application/json; charset=utf-8",
       "method": "POST",
       "body_hex": "e69c",
@@ -82,7 +82,7 @@
       "b7": "1797850798665"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_empty1",
+      "url": "https://api.example.com/api?functionId=probe_empty1",
       "content_type": "application/json",
       "method": "POST",
       "body_hex": "",
@@ -92,7 +92,7 @@
       "b7": "1797850994703"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_empty2",
+      "url": "https://api.example.com/api?functionId=probe_empty2",
       "content_type": "application/json",
       "method": "GET",
       "body_hex": "",
@@ -102,7 +102,7 @@
       "b7": "1797850995254"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_getbody",
+      "url": "https://api.example.com/api?functionId=probe_getbody",
       "content_type": "application/json",
       "method": "GET",
       "body_hex": "e6",
@@ -112,7 +112,7 @@
       "b7": "1797850995756"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_del",
+      "url": "https://api.example.com/api?functionId=probe_del",
       "content_type": "application/json",
       "method": "DELETE",
       "body_hex": "",
@@ -122,7 +122,7 @@
       "b7": "1797850996255"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_formempty",
+      "url": "https://api.example.com/api?functionId=probe_formempty",
       "content_type": "application/x-www-form-urlencoded",
       "method": "POST",
       "body_hex": "",
@@ -132,7 +132,7 @@
       "b7": "1797850996738"
     },
     {
-      "url": "https://api.m.jd.com/api",
+      "url": "https://api.example.com/api",
       "content_type": "application/json",
       "method": "POST",
       "body_hex": "",
@@ -142,7 +142,7 @@
       "b7": "1797850997238"
     },
     {
-      "url": "https://api.m.jd.com/api?functionId=probe_head",
+      "url": "https://api.example.com/api?functionId=probe_head",
       "content_type": "application/json",
       "method": "HEAD",
       "body_hex": "e6",

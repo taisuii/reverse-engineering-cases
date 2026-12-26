@@ -79,7 +79,7 @@
     "f-refer": "mtop",
     "x-page-url": "http%3A%2F%2Fm.example.com%2Findex.htm",
     "x-page-name": "com.example.shopping.MainActivity",
-    "user-agent": "MTOPSDK%2F3.1.1.7+%28Android%3B15%3BOnePlus%3BPGP110%29+DeviceType%28Phone%29",
+    "user-agent": "MTOPSDK%2F3.1.1.7+%28Android%3B15%3BGeneric%3BModel01%29+DeviceType%28Phone%29",
     "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
   },
   "wua_uuid": "00000000-0000-4000-8000-000000000001",

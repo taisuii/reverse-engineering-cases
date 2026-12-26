@@ -1,5 +1,6 @@
+import os
 import re, base64, os, hashlib
-BASE = r'C:\Users\diiho\AppData\Local\Temp\wdh-southwest'
+BASE = os.environ.get('WDH_WORK_DIR', './work')
 OUT = os.path.join(BASE, 'bundle2')
 s = open(os.path.join(BASE, 'live_swa_common_2.js'), encoding='utf-8-sig').read()
 BS = chr(92)

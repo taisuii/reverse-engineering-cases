@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""快手 __NS_xfalcon 纯离线生成（Android 14.11.30.51813 实测）。
+"""某短视频 App __NS_xfalcon 纯离线生成（Android 14.11.30.51813 实测）。
 
 输入 data 是 native 调用参数 path + plaintext（plaintext 为 sig 明文，不含 sig 与 __NS* 参数）；
 直接调用 generate(path_plus_plaintext_bytes)。

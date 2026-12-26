@@ -1,4 +1,4 @@
-"""Pure-Python generator for Southwest Shape headers (swa-common bundle2 build).
+"""Pure-Python generator for Airline Shape headers (challenge-common bundle2 build).
 
 Usage:
   python generate_headers.py EVENT.json [--url URL] [--method POST] [--body BODY] [--json]
@@ -23,7 +23,7 @@ def pick_event(data):
     if isinstance(data, list):
         for e in data:
             d = e.get('detail') if isinstance(e, dict) else None
-            if isinstance(d, list) and len(d) >= 9 and isinstance(d[0], str) and len(d[0]) > 50 and 'swa-common' in str(d[-1]):
+            if isinstance(d, list) and len(d) >= 9 and isinstance(d[0], str) and len(d[0]) > 50 and 'challenge-common' in str(d[-1]):
                 return e
         for e in data:
             d = e.get('detail') if isinstance(e, dict) else None
@@ -35,7 +35,7 @@ def pick_event(data):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('event_file')
-    ap.add_argument('--url', default='https://www.southwest.com/api/security/v4/security/token')
+    ap.add_argument('--url', default='https://www.example.com/api/security/v4/security/token')
     ap.add_argument('--method', default='POST')
     ap.add_argument('--body', default='{"a":1}')
     ap.add_argument('--json', action='store_true', help='print JSON object instead of key=value lines')

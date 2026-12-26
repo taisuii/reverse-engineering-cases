@@ -7,7 +7,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import vmpy4 as v
 
-TOKEN_URL = 'https://www.southwest.com/api/security/v4/security/token'
+TOKEN_URL = 'https://www.example.com/api/security/v4/security/token'
 
 
 def run_event(event_type, detail, url=TOKEN_URL, method='POST', headers=None, body='{"a":1}', limit=1500000):

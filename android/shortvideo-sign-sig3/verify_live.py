@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""快手 sig / __NS_sig3 抓包重放验证。
+"""某短视频 App sig / __NS_sig3 抓包重放验证。
 
 离线部分（默认）：用 samples/live_request_894204.json 里的真实请求（URL + URL-encoded body）
 重算 sig 明文与 __NS_sig3 的 hash，和抓包值比对。
@@ -66,7 +66,7 @@ def build_url(u, q, new_sig3, new_sig=None):
 def post(url, body):
     req = urllib.request.Request(url, data=body.encode(), method="POST", headers={
         "Content-Type": "application/x-www-form-urlencoded",
-        "User-Agent": "kwai-android",
+        "User-Agent": "app-android",
         "Accept": "*/*",
     })
     try:

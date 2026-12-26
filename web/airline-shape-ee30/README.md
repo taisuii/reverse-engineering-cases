@@ -1,6 +1,6 @@
 # 某航司网站 Shape `ee30zvqlwf-*` 纯算还原（bundle2）
 
-某航司网站登录接口 `POST /api/security/v4/security/token` 的 Shape 反爬签名，纯 Python 复现生成，不运行浏览器 JS。输入是当次会话下载的 `swa-common.js`（抽成程序镜像和表）与页面派发的挑战事件 `detail`；Cookie 用于发请求时保持同一会话。
+某航司网站登录接口 `POST /api/security/v4/security/token` 的 Shape 反爬签名，纯 Python 复现生成，不运行浏览器 JS。输入是当次会话下载的 `challenge-common.js`（抽成程序镜像和表）与页面派发的挑战事件 `detail`；Cookie 用于发请求时保持同一会话。
 
 - DecryptHub 文章：[https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8](https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8)
 - WDH（WebDecryptHub，MIT）：[https://github.com/decrypthub/WebDecryptHub](https://github.com/decrypthub/WebDecryptHub)
@@ -14,9 +14,9 @@
 python generate_headers.py samples/event.example.json --json
 ```
 
-`event.example.json` 是结构示例，实际运行需替换为当次页面捕获的签名事件（`type` + `detail`）。`generate_headers.py` 也支持直接传 Playwright/抓包保存的事件数组，会自动挑 `detail` 末项包含 `swa-common` 的事件。
+`event.example.json` 是结构示例，实际运行需替换为当次页面捕获的签名事件（`type` + `detail`）。`generate_headers.py` 也支持直接传 Playwright/抓包保存的事件数组，会自动挑 `detail` 末项包含 `challenge-common` 的事件。
 
-仓库内的 `vm_bundle2/program.bin` 等数据从 fresh4 会话下载的 bundle2 抽取；`c/d/z` 来自该次下载内嵌的会话数据，不随 `detail` 变（`c` 含页面加载时间戳）。换会话/换构建时，需要从该次下载的 `swa-common.js` 重新抽取程序镜像和表，旧镜像只会输出旧的 `c/d`。
+仓库内的 `vm_bundle2/program.bin` 等数据从 fresh4 会话下载的 bundle2 抽取；`c/d/z` 来自该次下载内嵌的会话数据，不随 `detail` 变（`c` 含页面加载时间戳）。换会话/换构建时，需要从该次下载的 `challenge-common.js` 重新抽取程序镜像和表，旧镜像只会输出旧的 `c/d`。
 
 输入（bundle2，事件类型 `NloRzUVRl`）：
 
@@ -29,7 +29,7 @@ detail[4]  nonce
 detail[5]  nonce
 detail[6]  []
 detail[7]  undefined（JSON 用 {"__u":1} 占位）
-detail[8]  swa-common.js URL
+detail[8]  challenge-common.js URL
 ```
 
 输出：
@@ -42,19 +42,19 @@ ee30zvqlwf-{f,b,c,d,z,a}
 
 | 项 | 值 |
 |---|---|
-| 文件 | `swa-common.js`（bundle2） |
+| 文件 | `challenge-common.js`（bundle2） |
 | 大小 / SHA-256 | 409337B / `b187bda1b3b10e8074e77a28477849719d7147c38fd2de65cbdd5350cee0b8f2` |
 | IIFE / 事件 | `function g(Dg,c,U,A)` / `NloRzUVRl` |
 | VM 参数 | `BASE=178759, ROW=474, f64基址=177319` |
 | 规模 | handler 202 个（0..201），伪操作 35 个（202..236），字符串表 1487，闭包元数据 648 |
 | 处理 | 150 个 handler 复用，52 个单独移植（`custom2.py`） |
 
-`swa-common.js` 模板会轮换：bundle1（`IMgDCWXTG`，198 handler）、bundle2（`NloRzUVRl`，202 handler）、bundle3（`boHbjOQuO`，203 handler，约 63 个 handler 语义不同）。本目录只对应已线上验证的 bundle2；其他构建按文章里的移植流程处理。
+`challenge-common.js` 模板会轮换：bundle1（`IMgDCWXTG`，198 handler）、bundle2（`NloRzUVRl`，202 handler）、bundle3（`boHbjOQuO`，203 handler，约 63 个 handler 语义不同）。本目录只对应已线上验证的 bundle2；其他构建按文章里的移植流程处理。
 
 ## 分析流程
 
 1. WDH 抓 token 请求，确认 400 `invalid_grant`（过 Shape）与 403 `403050700`（反爬拒绝）的判读；
-2. `break_on_xhr` 断在 token 接口，沿调用栈定位 `swa-common.js` 的 fetch 拦截器；
+2. `break_on_xhr` 断在 token 接口，沿调用栈定位 `challenge-common.js` 的 fetch 拦截器；
 3. 监控 `dispatchEvent` 拿到签名事件 `detail`；WDH 搜索/保存脚本；
 4. 静态抽取字符串表、闭包元数据、handler 数组、两个 WASM 模块、183499B 程序镜像；
 5. `wasm2c` 转 `mod01` 为 C，提取 opcode 长度/立即数/伪操作语义；
@@ -91,10 +91,10 @@ samples/
   event.example.json           # 事件结构示例（占位值）
 ```
 
-运行时（`generate_headers.py` + `vm_bundle2/`）可直接运行。Node oracle 也可直接运行，需要自备该次构建的 `swa-common.js` 与事件 JSON：
+运行时（`generate_headers.py` + `vm_bundle2/`）可直接运行。Node oracle 也可直接运行，需要自备该次构建的 `challenge-common.js` 与事件 JSON：
 
 ```bash
-node tools/node_oracle/run_b2_oracle.mjs <swa-common.js> <events.json> <outdir>
+node tools/node_oracle/run_b2_oracle.mjs <challenge-common.js> <events.json> <outdir>
 ```
 
 输出 `node_b2_boot_trace.json` / `node_b2_trace_listener.json` / `node_b2_trace_fetch.json` / `node_b2_fetch_calls.json`，其中 `node_b2_fetch_calls.json` 里的 `ee30zvqlwf-*` 头可与 Python 输出逐字节对照。

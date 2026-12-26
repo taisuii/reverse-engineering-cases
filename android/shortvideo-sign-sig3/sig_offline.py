@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""快手 App 请求签名参数 sig 计算（Android 14.11.30.51813 实测）。
+"""某短视频 App 请求签名参数 sig 计算（Android 14.11.30.51813 实测）。
 
 sig = md5(plaintext + "382700b563f4")
 
@@ -11,8 +11,8 @@ plaintext 构造（nbn.g.b）：
 
 用法：
   python sig_offline.py --selftest
-  python sig_offline.py --url 'https://az3-api.ksapisrv.com/rest/n/feed/photo/info?earphoneMode=1&...'
-  python sig_offline.py --params '{"kpn":"KUAISHOU","ver":"14.11"}'
+  python sig_offline.py --url 'https://api.example.com/rest/n/feed/photo/info?earphoneMode=1&...'
+  python sig_offline.py --params '{"kpn":"DEMO_APP","ver":"14.11"}'
 """
 import argparse
 import hashlib

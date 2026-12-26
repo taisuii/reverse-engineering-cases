@@ -1,9 +1,9 @@
-# 美团 App mtgsig v3.0 与 DFP fingerPrintData 还原
+# 某本地生活 App mtgsig v3.0 与 DFP fingerPrintData 还原
 
-美团 App `com.sankuai.meituan` 12.71.402（versionCode `1200710402`，OnePlus PGP110 / Android 15 / arm64-v8a）请求头 `mtgsig` 的 12 个字段离线生成，以及 `a7` 对应的 DFP 指纹上报 `POST https://msp.meituan.com/api/ristretto` 的 `fingerPrintData` 离线生成。
+某本地生活 App `com.example.locallife` 12.71.402（versionCode `1200710402`，Generic Android / Android 15 / arm64-v8a）请求头 `mtgsig` 的 12 个字段离线生成，以及 `a7` 对应的 DFP 指纹上报 `POST https://api.example.com/api/dfp` 的 `fingerPrintData` 离线生成。
 
 - DecryptHub 文章：[https://decrypthub.com/p/ai-app-mtgsig-dfp-3e842e](https://decrypthub.com/p/ai-app-mtgsig-dfp-3e842e)
-- 本目录：[https://github.com/taisuii/reverse-engineering-cases/tree/main/android/meituan-mtgsig-dfp](https://github.com/taisuii/reverse-engineering-cases/tree/main/android/meituan-mtgsig-dfp)
+- 本目录：[https://github.com/taisuii/reverse-engineering-cases/tree/main/android/locallife-mtgsig-dfp](https://github.com/taisuii/reverse-engineering-cases/tree/main/android/locallife-mtgsig-dfp)
 
 ## 运行
 
@@ -95,14 +95,14 @@ dfp_offline.py       # DFP inner 刷新、seg1 RSA、seg2 CBC、外层 body
 ristretto_tlv.py     # MTG TLV 解码/重编码
 test_request.py      # Device 类 + 可真实发送的测试脚本
 samples/
-  device_template.json  # 本机 OnePlus 抓包快照（a1/a3/a8/a10 与 a5/a9 环境 JSON）
+  device_template.json  # 本机 Generic 抓包快照（a1/a3/a8/a10 与 a5/a9 环境 JSON）
   inner_envelope.bin    # 本机 DFP inner 模板
   bootstrap_body.bin    # 用于取初始 XID 的抓包 DFP body
 ```
 
 ## 边界
 
-- 设备模板全部来自同一台 OnePlus PGP110 真机；`Device` 是加载该模板并轮换会话状态，不是伪造一台任意新设备。
+- 设备模板全部来自同一台 Generic Android 真机；`Device` 是加载该模板并轮换会话状态，不是伪造一台任意新设备。
 - `m150/m315` 按当前时间刷新；`m324` 按 34 字符 ASCII hex 格式（`16B.hex() + "00"`）刷新。它们的真实 native 生成函数未逐一追到。
 - `a7` 是服务端下发 XID；`test_request.py` 的 bootstrap 用抓包样本重放取新鲜 XID，正式请求使用完整离线 `mtgsig`。
 - 服务端响应 `b50Chunk` 的消费方未确认；响应 JSON 首次写入 `xid_id` 的精确 native 函数未单独 hook。

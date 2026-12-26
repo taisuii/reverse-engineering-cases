@@ -1,6 +1,7 @@
+import os
 import re, os, json, subprocess
 
-BASE = r'C:\Users\diiho\AppData\Local\Temp\wdh-southwest'
+BASE = os.environ.get('WDH_WORK_DIR', './work')
 SRC = os.path.join(BASE, 'live_swa_common_2.js')
 OUT = os.path.join(BASE, 'bundle2')
 os.makedirs(OUT, exist_ok=True)

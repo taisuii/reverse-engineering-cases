@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""快手 App __NS_sig3 离线计算（com.smile.gifmaker 14.11.30.51813 实测还原，纯脱机，不需要设备）。
+"""某短视频 App __NS_sig3 离线计算（<pkg> 14.11.30.51813 实测还原，纯脱机，不需要设备）。
 
 __NS_sig3 = KSecurity.atlasSign(path + sig) → JNICLibrary.doCommandNative(10418/0x28b2, args)
 输出 48 位小写 hex，解码后是一个 24 字节的 blob（含 "AQ" 魔数、版本、seed、调用计数、
@@ -8,7 +8,7 @@ __NS_sig3 = KSecurity.atlasSign(path + sig) → JNICLibrary.doCommandNative(1041
 blob(24B) 布局（小端）：
   [0:2]   b"AQ" (0x41 0x51)
   [2:4]   version u16  = 0x0027 (39, 配置常量)
-  [4:8]   seed u32     = 进程加载 libkwsgmain.so 时 srand(time(NULL)); rand()+1
+  [4:8]   seed u32     = 进程加载 libsecmain.so 时 srand(time(NULL)); rand()+1
   [8:12]  counter u32  = 进程内 atlasSign 调用序号（首次为 1，每次 +1）
   [12:16] hash u32     = CRC32( hash2( hash1(input) ) )
   [16:20] time u32     = 当前 Unix 秒（gettimeofday tv_sec）
@@ -592,7 +592,7 @@ def glibc_rand_first(seed):
 
 
 def seed_from_process_start(start_sec):
-    """进程启动秒 → libkwsgmain JNI_OnLoad 里的 srand(time(NULL)); rand()+1。"""
+    """进程启动秒 → libsecmain JNI_OnLoad 里的 srand(time(NULL)); rand()+1。"""
     return (glibc_rand_first(start_sec) + 1) & 0xffffffff
 
 
@@ -659,7 +659,7 @@ def _selftest():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="快手 __NS_sig3 离线计算")
+    ap = argparse.ArgumentParser(description="某短视频 App __NS_sig3 离线计算")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--input", help="传给 atlasSign 的字符串（path+sig）")
     ap.add_argument("--path", help="请求 path")

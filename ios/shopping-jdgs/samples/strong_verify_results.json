@@ -1,8 +1,8 @@
 {
   "date": "2026-12-21",
-  "app": "com.360buy.jdmobile 16.2.50 (171288)",
+  "app": "<bundle-id> 16.2.50 (171288)",
   "login_applogin": {
-    "host": "wlogin.m.jd.com",
+    "host": "login.example.com",
     "path": "/cgi-bin/wlogin/applogin",
     "content_type": "application/x-www-form-urlencoded; charset=utf-8",
     "request_body_len": 1420,
@@ -20,7 +20,7 @@
     "note": "wlogin response is an encrypted envelope; internal business error code is not observable at HTTP layer"
   },
   "wsgw_bypass": {
-    "url": "https://api.m.jd.com/client.action?functionId=wsgw_bypass",
+    "url": "https://api.example.com/client.action?functionId=wsgw_bypass",
     "content_type": "application/x-www-form-urlencoded",
     "request_body_len": 3372,
     "variants": {

@@ -1,7 +1,7 @@
-"""Recovered mtgsig a2 construction (Meituan 12.71.402 / libmtguard).
+"""Recovered mtgsig a2 construction (LocalLife 12.71.402 / libsecguard).
 
-Pipeline observed in libmtguard.so:
-  SC (20 bytes) = HMAC-SHA1(key36, msg) at libmtguard+0x6ee20
+Pipeline observed in libsecguard.so:
+  SC (20 bytes) = HMAC-SHA1(key36, msg) at libsecguard+0x6ee20
   T1 (16 bytes) = AES-128-ECB(key, SC[0:16])
   a2            = mix(SC, T1, b2)   (32 lowercase hex chars)
 """

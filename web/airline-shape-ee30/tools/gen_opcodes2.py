@@ -1,5 +1,6 @@
+import os
 import re, json, os
-BASE = r'C:\Users\diiho\AppData\Local\Temp\wdh-southwest'
+BASE = os.environ.get('WDH_WORK_DIR', './work')
 SRC = os.path.join(BASE, 'bundle2', 'mod01.c')
 lines = open(SRC, encoding='utf-8').read().split('\n')
 si = None

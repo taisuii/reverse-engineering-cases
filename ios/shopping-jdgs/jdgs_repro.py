@@ -1,7 +1,7 @@
-"""Offline reproduction of JD (com.360buy.jdmobile 16.2.50) jdgs header fields.
+"""Offline reproduction of shopping app (<bundle-id> 16.2.50) jdgs header fields.
 
 Derived from device analysis on iPhone X (iOS 15.6), 2026-12-21.
-JD shares the VM helpers / F2 / T byte maps with SevenFresh, but uses its own
+Shares the VM helpers / F2 / T byte maps across the same SDK family, using target-specific
 appkey, SDK version, KEY36 and C20.
 """
 import base64
@@ -239,11 +239,11 @@ if __name__ == "__main__":
                 env_ref = env
             assert env == env_ref
             verified += 1
-    print("JD full-chain samples verified:", verified)
+    print("Full-chain samples verified:", verified)
 
     import os
     sample_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                               "samples", "jd_samples.json")
+                               "samples", "oracle_samples.json")
     if os.path.exists(sample_path):
         data = json.load(open(sample_path, encoding="utf-8"))
         checked = 0
@@ -257,7 +257,7 @@ if __name__ == "__main__":
         env = {"e1": "e1-placeholder", "e2": "e2-placeholder",
                "e4": "e4-placeholder", "e5": "e5-placeholder",
                "e6": "AAAAAAAAAAAAAAAAAAAAAA=="}
-        sig = build_signature("https://api.m.jd.com/client.action?functionId=demo",
+        sig = build_signature("https://api.example.com/client.action?functionId=demo",
                               b'{"demo":1}', 1797850000000, env,
                               "application/x-www-form-urlencoded", "POST")
         pt, _ = decrypt_b4(sig["b4"], 1797850000000)

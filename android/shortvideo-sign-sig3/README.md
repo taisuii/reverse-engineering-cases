@@ -1,6 +1,6 @@
-# 快手 App `sig` / `__NS_sig3` / `__NS_xfalcon` 签名还原
+# 某短视频 App `sig` / `__NS_sig3` / `__NS_xfalcon` 签名还原
 
-快手 App `com.smile.gifmaker` 14.11.30.51813（versionCode 51813）主 API `*.ksapisrv.com/rest/...` 的请求签名 `sig`（32 hex）、`__NS_sig3`（48 hex）与 `__NS_xfalcon`（259 字符）纯 Python 离线复现。只用 Python 标准库，不运行 App、不依赖动态库。
+某短视频 App `<pkg>` 14.11.30.51813（versionCode 51813）主 API `*.example.com/rest/...` 的请求签名 `sig`（32 hex）、`__NS_sig3`（48 hex）与 `__NS_xfalcon`（259 字符）纯 Python 离线复现。只用 Python 标准库，不运行 App、不依赖动态库。
 
 - DecryptHub 文章：[https://decrypthub.com/p/ai-app-sig-ns-sig3-2ede00](https://decrypthub.com/p/ai-app-sig-ns-sig3-2ede00)
 - DecryptHub 站点：[https://decrypthub.com](https://decrypthub.com)
@@ -53,7 +53,7 @@ sig3 = sig3_offline.build_sig3(("/rest/n/feed/photo/info" + sig).encode(),
 - `__NS_xfalcon` 输入是 `path + plaintext`（`nbn.*.e(Request)` 中生成；plaintext 与 `sig` 共用，过滤掉 `sig` 与 `__NS*` 后按 key 排序拼接）。输出 = 165 字符固定前缀 `HUDR_...==` + `"$TE_"` + 90 个 hex（45 字节）：先把 `input + PREFIX` 按小端 u32 补齐到 4B 倍数，按 64 字（256B）分块 XOR 折叠到 16 字；再用自定义 IV 的 BLAKE2s 压缩（`h[0]^=0x01010020`，`t0=nwords`，末块 last 标志）得到 8 个 u32 并格式化为 64 个 ASCII hex 字符 S；`D[0:16] = ASCII(S[:16]) XOR MASK`，取 `D[0:4]` 嵌入 44B 模板 P；`K = (-sum(P)) & 0xff`，输出 `(P[i]^K) + K` 的 hex。前缀由 VM 里 `chacha_encrypt` 的固定 key/nonce/明文生成，模块是 `libksxgs.so` 的 LLVM bitcode KVM（`kste_call`），摘要压缩由库内 native BLAKE2s helper 完成。完整实现与 22 条样本见 `xfalcon_offline.py` / `samples/xfalcon_samples.json`。
 - `__NS_sig3 = hex(24B blob)`，输入是 `KSecurity.atlasSign(path + sig)` → `JNICLibrary.doCommandNative(0x28b2, args)`。blob = `"AQ"` + u16 version(0x27) + u32 seed + u32 counter + u32 hash + u32 unix_sec + flags(0x00) + 0x0d + 0x00 + checksum；`checksum = (-sum(blob[:23])) & 0xff`，再对 `blob[i] ^= checksum ^ i`（i<23）。
 - `hash = CRC32(hash2(hash1(input)))`：hash1 = 前缀块 b5/b6 的 SHA-256 变体；hash2 = PKCS#7 补齐到 48B 后每 16B 块做 9 轮置换+4 张 T 表异或，再置换 + 16 个 S 盒；表数据（T 0x24000 + S 0xa000 + b5 + b6 = 188544B）内嵌在 `sig3_offline.py`。
-- `seed` = 进程加载 `libkwsgmain.so` 时 `srand(time(NULL)); rand()+1`；`counter` = 进程内 0x28b2 调用计数；`time` = `gettimeofday` 秒。三者是客户端状态量，服务端无法验证，离线可任取。
+- `seed` = 进程加载 `libsecmain.so` 时 `srand(time(NULL)); rand()+1`；`counter` = 进程内 0x28b2 调用计数；`time` = `gettimeofday` 秒。三者是客户端状态量，服务端无法验证，离线可任取。
 
 ## 验证结果
 
@@ -80,7 +80,7 @@ verify_live.py            # 抓包请求的离线核对与线上重放对照
 verify_xfalcon_live.py    # 全离线 sig/sig3/xfalcon 重放
 diagrams/                 # 文章用结构图/流程图（fig1–fig8 PNG）
 tools/
-  emu_native.py              # Unicorn ARM64 仿真器（校验 hash1/hash2，需自备 libkwsgmain.so）
+  emu_native.py              # Unicorn ARM64 仿真器（校验 hash1/hash2，需自备 libsecmain.so）
 samples/
   sig_samples.json         # 3 条 sig 样本（plaintext + sig）
   sig3_samples.json        # 20 条 sig3 样本
@@ -90,7 +90,7 @@ samples/
   xfalcon_live_verify.json # xfalcon 离线核对与全离线重放结果
 ```
 
-`tools/emu_native.py` 需要从设备/APK 提取的 `libkwsgmain.so`（放在本目录或设环境变量 `KWSG_SO`），仓库不分发 App 的 so 文件。
+`tools/emu_native.py` 需要从设备/APK 提取的 `libsecmain.so`（放在本目录或设环境变量 `SEC_SO`），仓库不分发 App 的 so 文件。
 
 ## 限制
 

@@ -1,7 +1,7 @@
-"""Pure-Python interpreter for the swa-common VMP (bundle2 build, research use).
+"""Pure-Python interpreter for the challenge-common VMP (bundle2 build, research use).
 
 Loads the decoded program image + handler table extracted statically from
-swa-common.js. Implements:
+challenge-common.js. Implements:
   - VM memory + state dispatch (mem[178759 + state*474 + op*2])
   - operand stack / call stack / slot cells (Lu/Ctx)
   - closure creation e() with Lh metadata
@@ -1011,7 +1011,7 @@ class JsError(dict):
 def _mk_error(name, msg):
     m = '' if msg is UNDEF else _tostr(msg)
     e = JsError()
-    e['name'] = name; e['message'] = m; e['stack'] = name + ': ' + m + '\n    at z (swa-common.js:1:1)'
+    e['name'] = name; e['message'] = m; e['stack'] = name + ': ' + m + '\n    at z (challenge-common.js:1:1)'
     return e
 
 def _nat_tostr_invoke(this, args):
@@ -2404,7 +2404,7 @@ HOST = {
     'top': WIN,
     'parent': WIN,
     'frames': WIN,
-    'document': HostObj('document', {'createEvent': lambda kind=None: _make_event_obj(str(kind), '', {}), 'createElement': lambda tag=None: HostObj('el:' + str(tag), {}), 'getElementsByTagName': lambda t=None: [], 'querySelector': lambda s=None: None, 'querySelectorAll': lambda s=None: [], 'cookie': '', 'referrer': '', 'title': 'Southwest Airlines', 'readyState': 'complete', 'documentElement': HostObj('html', {}), 'body': HostObj('body', {}), 'head': HostObj('head', {}), 'currentScript': HostObj('script', {'src': 'https://www.southwest.com/assets/app/scripts/swa-common.js', 'nonce': 'z8og6tjUBBG78u9LRVMMH9GE'}), 'location': HostObj('location', {'href': 'https://www.southwest.com/', 'hostname': 'www.southwest.com', 'protocol': 'https:', 'pathname': '/'}), 'scripts': [], 'visibilityState': 'visible', 'addEventListener': _add_event_listener, 'removeEventListener': lambda *a: UNDEF}),
+    'document': HostObj('document', {'createEvent': lambda kind=None: _make_event_obj(str(kind), '', {}), 'createElement': lambda tag=None: HostObj('el:' + str(tag), {}), 'getElementsByTagName': lambda t=None: [], 'querySelector': lambda s=None: None, 'querySelectorAll': lambda s=None: [], 'cookie': '', 'referrer': '', 'title': 'Airline Airlines', 'readyState': 'complete', 'documentElement': HostObj('html', {}), 'body': HostObj('body', {}), 'head': HostObj('head', {}), 'currentScript': HostObj('script', {'src': 'https://www.example.com/assets/app/scripts/challenge-common.js', 'nonce': 'z8og6tjUBBG78u9LRVMMH9GE'}), 'location': HostObj('location', {'href': 'https://www.example.com/', 'hostname': 'www.example.com', 'protocol': 'https:', 'pathname': '/'}), 'scripts': [], 'visibilityState': 'visible', 'addEventListener': _add_event_listener, 'removeEventListener': lambda *a: UNDEF}),
     'navigator': HostObj('navigator', {}),
     'location': HostObj('location', {}),
     'screen': HostObj('screen', {}),
@@ -2666,7 +2666,7 @@ def _anchor_fields(href):
     except Exception:
         h = ''
     try:
-        u = _urlsplit(h, 'https://www.southwest.com/')
+        u = _urlsplit(h, 'https://www.example.com/')
     except Exception:
         return {'protocol': '', 'host': '', 'hostname': '', 'port': '', 'pathname': '', 'search': '', 'hash': '', 'origin': ''}
     scheme = (u.scheme or '').lower()
@@ -2709,8 +2709,8 @@ def _mk_el_stub(tag=None):
     return t
 def _mk_document_stub():
     return HostObj('document', {
-        'currentScript': HostObj('script', {'src': 'https://www.southwest.com/assets/app/scripts/swa-common.js', 'nonce': 'z8og6tjUBBG78u9LRVMMH9GE'}),
-        'cookie': '', 'location': HostObj('location', {'href': 'https://www.southwest.com/', 'origin': 'https://www.southwest.com', 'protocol': 'https:', 'host': 'www.southwest.com', 'hostname': 'www.southwest.com', 'port': '', 'pathname': '/', 'search': '', 'hash': ''}),
+        'currentScript': HostObj('script', {'src': 'https://www.example.com/assets/app/scripts/challenge-common.js', 'nonce': 'z8og6tjUBBG78u9LRVMMH9GE'}),
+        'cookie': '', 'location': HostObj('location', {'href': 'https://www.example.com/', 'origin': 'https://www.example.com', 'protocol': 'https:', 'host': 'www.example.com', 'hostname': 'www.example.com', 'port': '', 'pathname': '/', 'search': '', 'hash': ''}),
         'referrer': '', 'readyState': 'complete', 'hidden': False, 'visibilityState': 'visible',
         'documentElement': HostObj('html', {'lang': 'en', 'getAttribute': lambda *a: None, 'hasAttribute': lambda *a: False, 'setAttribute': _noop_u, 'style': {}}),
         'body': HostObj('body', {'appendChild': _noop_u, 'append': _noop_u, 'removeChild': _noop_u, 'style': {}}),
@@ -2726,10 +2726,10 @@ def _mk_document_stub():
         'hasFocus': lambda *a: True,
     })
 HOST['document'] = _mk_document_stub()
-HOST['location'] = HostObj('location', {'href': 'https://www.southwest.com/', 'origin': 'https://www.southwest.com', 'protocol': 'https:', 'host': 'www.southwest.com', 'hostname': 'www.southwest.com', 'port': '', 'pathname': '/', 'search': '', 'hash': ''})
-HOST['location'].attrs['toString'] = lambda *a: 'https://www.southwest.com/'
+HOST['location'] = HostObj('location', {'href': 'https://www.example.com/', 'origin': 'https://www.example.com', 'protocol': 'https:', 'host': 'www.example.com', 'hostname': 'www.example.com', 'port': '', 'pathname': '/', 'search': '', 'hash': ''})
+HOST['location'].attrs['toString'] = lambda *a: 'https://www.example.com/'
 if 'location' in HOST['document'].attrs and isinstance(HOST['document'].attrs['location'], HostObj):
-    HOST['document'].attrs['location'].attrs['toString'] = lambda *a: 'https://www.southwest.com/'
+    HOST['document'].attrs['location'].attrs['toString'] = lambda *a: 'https://www.example.com/'
 HOST['screen'] = HostObj('screen', {'width': 1920, 'height': 1080, 'availWidth': 1920, 'availHeight': 1040, 'colorDepth': 24, 'pixelDepth': 24})
 HOST['navigator'] = HostObj('navigator', {
     'userAgent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36',

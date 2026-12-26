@@ -39,7 +39,7 @@ def make_virtual_ctx(base: dict, fresh_umid: bool = False, seed=None) -> dict:
     return ctx
 
 
-def register_device(ctx: dict, host: str, brand: str = "OnePlus", model: str = "PGP110", timeout: int = 20):
+def register_device(ctx: dict, host: str, brand: str = "Generic", model: str = "Model01", timeout: int = 20):
     import requests
     data = {
         "new_device": "true",

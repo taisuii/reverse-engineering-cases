@@ -5,7 +5,7 @@
   "request_blob": "jb_1_3441",
   "form_values_blob": "jb_4_3440"
  },
- "endpoint": "https://az3-api.ksapisrv.com/rest/n/feed/photo/info",
+ "endpoint": "https://api.example.com/rest/n/feed/photo/info",
  "path": "/rest/n/feed/photo/info",
  "sig": "aadd850e33d48b08c72e88c93c309e0e",
  "sig_plaintext_len": 1883,

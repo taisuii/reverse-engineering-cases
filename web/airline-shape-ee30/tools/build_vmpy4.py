@@ -1,6 +1,7 @@
+import os
 import json, os, sys, shutil, re
 
-BASE = r'C:\Users\diiho\AppData\Local\Temp\wdh-southwest'
+BASE = os.environ.get('WDH_WORK_DIR', './work')
 NEWVM = os.path.join(BASE, 'newvm')
 B2 = os.path.join(BASE, 'bundle2')
 OUT = os.path.join(NEWVM, 'b2')

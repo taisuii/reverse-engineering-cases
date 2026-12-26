@@ -1,6 +1,7 @@
+import os
 import json, os, sys
 from collections import defaultdict
-BASE = r'C:\Users\diiho\AppData\Local\Temp\wdh-southwest'
+BASE = os.environ.get('WDH_WORK_DIR', './work')
 sys.path.insert(0, BASE)
 import fingerprint_lf as F
 

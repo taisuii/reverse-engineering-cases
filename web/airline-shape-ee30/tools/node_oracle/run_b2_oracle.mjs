@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const [bundleArg, eventsArg, outArg] = process.argv.slice(2);
 if (!bundleArg || !eventsArg) {
-  console.error('usage: node run_b2_oracle.mjs <swa-common.js> <events.json> [outDir]');
+  console.error('usage: node run_b2_oracle.mjs <challenge-common.js> <events.json> [outDir]');
   process.exit(1);
 }
 const BASE = path.dirname(path.resolve(bundleArg));
@@ -14,7 +14,7 @@ const evs = JSON.parse(fs.readFileSync(eventsArg, 'utf8'));
 let ev = null;
 for (const e of evs) {
   const d = e.detail;
-  if (Array.isArray(d) && d.length >= 9 && typeof d[0] === 'string' && d[0].length > 50 && String(d[8]).includes('swa-common')) { ev = e; break; }
+  if (Array.isArray(d) && d.length >= 9 && typeof d[0] === 'string' && d[0].length > 50 && String(d[8]).includes('challenge-common')) { ev = e; break; }
 }
 if (!ev) throw new Error('event not found');
 const lit = JSON.stringify(ev.detail).replace(/\{"__u":1\}/g, 'void 0');
@@ -92,7 +92,7 @@ fs.writeFileSync(path.join(OUT, 'node_b2_trace_listener.json'), JSON.stringify(e
 console.log('listener trace', evTr.length);
 vm.runInContext('__tr = [];', ctx);
 try {
-  vm.runInContext(`fetch('https://www.southwest.com/api/security/v4/security/token', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{"a":1}'});`, ctx);
+  vm.runInContext(`fetch('https://www.example.com/api/security/v4/security/token', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{"a":1}'});`, ctx);
 } catch (e) { console.log('FETCH ERR', e && e.name, e && e.message); }
 const ft = vm.runInContext('__tr.slice()', ctx);
 fs.writeFileSync(path.join(OUT, 'node_b2_trace_fetch.json'), JSON.stringify(ft));

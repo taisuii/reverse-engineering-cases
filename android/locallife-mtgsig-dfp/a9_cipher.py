@@ -1,4 +1,4 @@
-"""Recovered a9 payload cipher and key schedule (Meituan 12.71.402 / libmtguard).
+"""Recovered a9 payload cipher and key schedule (LocalLife 12.71.402 / libsecguard).
 
 a9 field layout:
     S (8 lowercase hex ASCII chars) || base64(ciphertext)
@@ -13,7 +13,7 @@ first 8 base64 chars encode exactly 6 bytes; that historical 6-byte prefix is
 just base64_decode(S), not a separate header.
 
 Three equivalent block-cipher implementations are selected at runtime by
-libmtguard (all share key/IV/PKCS#7/layout):
+libsecguard (all share key/IV/PKCS#7/layout):
     aes_cbc   : standard AES-128-CBC
     custom_b4 : custom 128-bit cipher with base-table seed p1=0xB4
     custom_bc : custom 128-bit cipher with base-table seed p1=0xBC
@@ -38,7 +38,7 @@ Native entry points:
     0x11a6b8 CBC encrypt(ctx, in, len, out, outcap, flags)
     0x1311bc/0x1313e0/0x131b50 standard AES-128 key schedule/block/CBC
 
-The fixed B0/B1 permutations live in .bss at libmtguard+0x269a6d /
+The fixed B0/B1 permutations live in .bss at libsecguard+0x269a6d /
 +0x269b6d and are initialized once at load from rodata 0x264871 / 0x2648b1
 by 0x11ab50.  They are library-version constants, independent of the key.
 """

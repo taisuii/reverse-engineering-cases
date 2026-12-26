@@ -13,9 +13,9 @@
 | 平台 | 日期 | 案例 | 类型 | 文章 | 代码 |
 |---|---|---|---|---|---|
 | Web | 2026-12-21 | 某航司网站 Shape `ee30zvqlwf-*` 纯算还原 | JSVMP / WebAssembly | [DecryptHub](https://decrypthub.com/p/southwest-shape-ee30zvqlwf-jsvmp-webassembly-1cbda8) | [`web/airline-shape-ee30`](web/airline-shape-ee30/) |
-| iOS | 2026-12-21 | 京东 App `jdgs` 签名还原（JDGS） | JDGuard VM / 请求签名 | [DecryptHub](https://decrypthub.com/p/app-jdgs-545150) | [`ios/jd-jdgs`](ios/jd-jdgs/) |
-| Android | 2026-12-21 | 快手 App `sig` 与 `__NS_sig3` 签名还原（KWSG native） | 请求签名 / native 算法还原 | [DecryptHub](https://decrypthub.com/p/ai-app-sig-ns-sig3-2ede00) | [`android/shortvideo-sign-sig3`](android/shortvideo-sign-sig3/) |
-| Android | 2026-12-24 | 美团 App `mtgsig` v3.0 与 DFP `fingerPrintData` 还原 | 请求签名 / DFP 指纹 / native 算法还原 | [DecryptHub](https://decrypthub.com/p/ai-app-mtgsig-dfp-3e842e) | [`android/meituan-mtgsig-dfp`](android/meituan-mtgsig-dfp/) |
+| iOS | 2026-12-21 | 某购物 App `jdgs` 签名还原（iOS） | JDGuard VM / 请求签名 | [DecryptHub](https://decrypthub.com/p/app-jdgs-545150) | [`ios/shopping-jdgs`](ios/shopping-jdgs/) |
+| Android | 2026-12-21 | 某短视频 App `sig` / `__NS_sig3` / `__NS_xfalcon` 签名还原 | 请求签名 / native 算法还原 | [DecryptHub](https://decrypthub.com/p/ai-app-sig-ns-sig3-2ede00) | [`android/shortvideo-sign-sig3`](android/shortvideo-sign-sig3/) |
+| Android | 2026-12-24 | 某本地生活 App `mtgsig` v3.0 与 DFP `fingerPrintData` 还原 | 请求签名 / DFP 指纹 / native 算法还原 | [DecryptHub](https://decrypthub.com/p/ai-app-mtgsig-dfp-3e842e) | [`android/locallife-mtgsig-dfp`](android/locallife-mtgsig-dfp/) |
 | Android | 2026-12-26 | 某购物 App 10.70.20 `libsgmainso.so` 签名（`x-sign`/`x-mini-wua`/`x-sgext`/`wua`）与设备注册还原 | 请求签名 / 自建 VM / 设备注册 | [DecryptHub](https://decrypthub.com/p/app-10-70-20-66c51a) | [`android/shopping-xsign-wua`](android/shopping-xsign-wua/) |
 
 ## 目录规范

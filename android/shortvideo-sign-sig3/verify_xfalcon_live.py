@@ -43,7 +43,7 @@ def build_url(u, q, updates):
 def post(url, body):
     req = urllib.request.Request(url, data=body.encode(), method="POST", headers={
         "Content-Type": "application/x-www-form-urlencoded",
-        "User-Agent": "kwai-android",
+        "User-Agent": "app-android",
         "Accept": "*/*",
     })
     try:

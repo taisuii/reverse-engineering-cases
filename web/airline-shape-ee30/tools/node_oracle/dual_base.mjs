@@ -5,8 +5,8 @@ import { webcrypto } from 'node:crypto';
 export function makeCtx(tag) {
 const EVENTS = [];
 const FETCHES = [];
-const origin = 'https://www.southwest.com';
-const loc = { href: origin + '/', origin, protocol: 'https:', host: 'www.southwest.com', hostname: 'www.southwest.com', port: '', pathname: '/', search: '', hash: '', toString() { return this.href; } };
+const origin = 'https://www.example.com';
+const loc = { href: origin + '/', origin, protocol: 'https:', host: 'www.example.com', hostname: 'www.example.com', port: '', pathname: '/', search: '', hash: '', toString() { return this.href; } };
 
 class MockEvent { initCustomEvent(n, b, c, d) { this.type = n; this.detail = d; EVENTS.push({ n, d }); } }
 const LISTENERS = new Map();
@@ -21,7 +21,7 @@ const __mkEl = (tag) => {
     Object.defineProperty(t, 'href', { configurable: true, enumerable: true,
       get() { return cur; },
       set(v) { cur = String(v); } });
-    const parse = () => { try { return new URL(cur, 'https://www.southwest.com/'); } catch(e) { return null; } };
+    const parse = () => { try { return new URL(cur, 'https://www.example.com/'); } catch(e) { return null; } };
     for (const k of ['protocol','host','hostname','port','pathname','search','hash','origin']) {
       Object.defineProperty(t, k, { configurable: true, enumerable: true, get() { const u = parse(); return u ? (u[k] === undefined ? '' : u[k]) : ''; } });
     }
@@ -30,7 +30,7 @@ const __mkEl = (tag) => {
 };
 const el = () => __mkEl('div');
 const document = {
-  currentScript: { src: origin + '/assets/app/scripts/swa-common.js', nonce: 'z8og6tjUBBG78u9LRVMMH9GE' },
+  currentScript: { src: origin + '/assets/app/scripts/challenge-common.js', nonce: 'z8og6tjUBBG78u9LRVMMH9GE' },
   cookie: '', location: loc, referrer: '', readyState: 'complete', hidden: false, visibilityState: 'visible',
   documentElement: { lang: 'en', getAttribute: () => null, hasAttribute: () => false, setAttribute: noop, style: {} },
   body: { appendChild: noop, append: noop, removeChild: noop, style: {} },
