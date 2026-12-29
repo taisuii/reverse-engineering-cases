@@ -128,11 +128,17 @@ def build_hmac_msg(method: str, url: str, body, fields: dict) -> bytes:
 
 
 def sign_offline(method, url, body, snapshot, a4=None, a5_json=None, a9_json=None,
-                 a9_variant=None, a10=None, a10_seed_time=None, update_a5_b2=None):
+                 a9_variant=None, a10=None, a10_seed_time=None, update_a5_b2=None,
+                 a2_b2=None):
     """Generate mtgsig offline from a runtime snapshot.
 
     snapshot: dict with a1, a7, a8, a10 and a9_variant/a5_json/a9_json (or
               raw hex under a5_json_hex/a9_json_hex).
+
+    update_a5_b2: replace b2 inside the a5 environment JSON (and use it for a2).
+    a2_b2:        use this b2 for the a2 mix only, leaving a5's b2 untouched.
+                  Needed when concurrent requests make the cached a5 snapshot's
+                  b2 lag the live counter that a2 actually used.
     """
     a1 = snapshot["a1"]
     a7 = snapshot["a7"]
@@ -196,7 +202,9 @@ def sign_offline(method, url, body, snapshot, a4=None, a5_json=None, a9_json=Non
     msg = build_hmac_msg(method, url, body, fields)
     sc = a2_model.hmac_sha1_seed(key, msg)
     a5_obj = json.loads(a5_bytes)
-    if update_a5_b2 is not None:
+    if a2_b2 is not None:
+        b2 = int(a2_b2)
+    elif update_a5_b2 is not None:
         b2 = int(update_a5_b2)
     else:
         b2 = int(a5_obj.get("b2", 0))
@@ -267,6 +275,7 @@ def main():
     ap.add_argument("--a4", type=int)
     ap.add_argument("--a10-seed-time", type=int)
     ap.add_argument("--a5-b2", type=int)
+    ap.add_argument("--a2-b2", type=int, help="b2 used by the a2 mix only")
     args = ap.parse_args()
 
     if args.extract:
@@ -286,7 +295,7 @@ def main():
     snap = json.load(open(args.snapshot, encoding="utf-8"))
     fields = sign_offline(args.method, args.url, args.body, snap,
                           a4=args.a4, a10_seed_time=args.a10_seed_time,
-                          update_a5_b2=args.a5_b2)
+                          update_a5_b2=args.a5_b2, a2_b2=args.a2_b2)
     txt = mtgsig_string(fields)
     if args.out:
         open(args.out, "w", encoding="utf-8").write(txt)

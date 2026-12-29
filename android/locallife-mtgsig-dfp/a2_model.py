@@ -4,6 +4,17 @@ Pipeline observed in libsecguard.so:
   SC (20 bytes) = HMAC-SHA1(key36, msg) at libsecguard+0x6ee20
   T1 (16 bytes) = AES-128-ECB(key, SC[0:16])
   a2            = mix(SC, T1, b2)   (32 lowercase hex chars)
+
+Correction (2026-12-30): live captures from the 12.71.402 arm64 build show the
+published mix was missing two fixed output bits.  The real device computes
+
+    out[8]  ^= (b2 & 0xff) ^ 0x01
+    out[9]  ^= (b2 & 0xff)
+    out[13] ^= 0x01
+
+which is equivalent to K_HALF2[0] = 0x20 and K_HALF2[5] = 0x67.  Verified
+against 61 real mtgsig captures (52 initial + 9 independent; a5/a9 byte-for-byte,
+a2 after this fix).
 """
 import hashlib
 import hmac
@@ -36,9 +47,11 @@ def aes_ecb_encrypt_block(block16: bytes) -> bytes:
 
 
 def mix_a2(sc: bytes, t1: bytes, b2: int) -> bytes:
-    """Exact model recovered from 128 bit-probes + 8 random samples.
+    """Mix SC and T1 into the 16-byte a2 value.
 
     Only SC[0:8] and T1[0:8] contribute.  S[i] = (SC[i] + T1[i]) mod 256.
+    The two trailing XORs on out[8]/out[13] are the 2026-12-30 correction
+    recovered from real-device captures (see module docstring).
     """
     S = [(sc[i] + t1[i]) & 0xFF for i in range(8)]
     out = bytearray(16)
@@ -49,8 +62,9 @@ def mix_a2(sc: bytes, t1: bytes, b2: int) -> bytes:
         for i in range(8):
             x ^= S[i] & MASKS[j][i]
         out[8 + j] = x
-    out[8] ^= b2 & 0xFF
+    out[8] ^= (b2 & 0xFF) ^ 0x01
     out[9] ^= b2 & 0xFF
+    out[13] ^= 0x01
     return bytes(out)
 
 
@@ -82,7 +96,7 @@ def predict_a2_from_hmac(key: bytes, msg: bytes, b2: int) -> str:
 if __name__ == "__main__":
     sc = bytes(range(20))
     t1 = aes_ecb_encrypt_block(sc[:16])
-    assert predict_a2(sc, t1, 49) == "2e40f6e0a1c4fa1f36b2308919300e73"
+    assert predict_a2(sc, t1, 49) == "2e40f6e0a1c4fa1f37b2308919310e73"
     assert hmac_key_from_a10("6,213,1.1.1").hex() == \
         "aefed4d8f5a48580c180ae8cb5918d86dbd191dbf7f29c9681848bedd98fab8bc2fbcdc5"
     print("a2_model self-test OK")

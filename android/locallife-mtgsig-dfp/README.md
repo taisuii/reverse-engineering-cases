@@ -107,3 +107,4 @@ samples/
 - `a7` 是服务端下发 XID；`test_request.py` 的 bootstrap 用抓包样本重放取新鲜 XID，正式请求使用完整离线 `mtgsig`。
 - 服务端响应 `b50Chunk` 的消费方未确认；响应 JSON 首次写入 `xid_id` 的精确 native 函数未单独 hook。
 - `mtgsig` 的 `a5/a9` 环境 JSON 快照与 `a1/a8/a10` 来自同一台真机抓包；`a9` 三变体运行时选择规则、VMP 字节码级全量语义尚未逐条件确认。
+- `a2` 混合使用的是签名时的实时调用计数 `b2`；并发请求下 a5 环境 JSON 里的 `b2` 可能滞后（实测 61 条中 12 条偏移 -1/+1/+5），需要时用 `offline_sign.sign_offline(..., a2_b2=...)` 单独指定。`a2` 输出 `out[8]/out[13]` 的两个固定 bit 已按 12.71.402 真机抓包修正（见 `a2_model.py`）。
